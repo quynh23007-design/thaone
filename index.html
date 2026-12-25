@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món quà Giáng sinh dành cho em</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nền tuyết rơi & sao băng -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Nhạc nền -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Nút bật/tắt nhạc nhỏ góc phải -->
+  <button id="musicToggle" class="music-btn hidden" aria-label="Bật hoặc tắt nhạc">♪</button>
+
+  <!-- MÀN 1: KHÓA MẬT KHẨU -->
+  <section id="lockScreen" class="screen active">
+    <div class="lock-card" id="lockCard">
+      <p class="eyebrow">A LITTLE CHRISTMAS SECRET</p>
+      <h1 class="lock-title">Món quà dành cho em</h1>
+      <p class="lock-sub">Nhập mật khẩu để mở món quà Giáng sinh ♡</p>
+
+      <div class="lock-grid">
+        <div class="polaroid-preview">
+          <img
+            src="images/lock.jpg"
+            alt="Ảnh kỷ niệm"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2324344d%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23dbe7ff%22 font-size=%2222%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>images/lock.jpg</text></svg>'"
+          />
+          <span class="polaroid-heart">♡</span>
+        </div>
+
+        <div class="keypad-wrap">
+          <div class="pass-display">
+            <span class="lock-icon">🔒</span>
+            <div class="dots" id="passDots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+          <p class="pass-hint" id="passHint">Gợi ý: Đêm Giáng sinh (DDMM)</p>
+
+          <div class="keypad" id="keypad">
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="C" class="key-action">C</button>
+            <button data-key="0">0</button>
+            <button data-key="OK" class="key-action">✓</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="made-with">MADE WITH LOVE</p>
+    </div>
+  </section>
+
+  <!-- MÀN 2: QUẢ CẦU TUYẾT -->
+  <section id="globeScreen" class="screen">
+    <h2 class="globe-heading">Merry Christmas</h2>
+
+    <div class="globe-stage">
+      <div class="globe-frame">
+        <img
+          src="images/snowglobe.png"
+          alt="Quả cầu tuyết Giáng sinh"
+          class="globe-img"
+          onerror="this.style.display='none'; document.getElementById('globeFallback').style.display='flex';"
+        />
+        <!-- Hiển thị tạm nếu chưa có ảnh snowglobe.png -->
+        <div id="globeFallback" class="globe-fallback">
+          <div class="fallback-emoji">🎄</div>
+          <p>Thả ảnh <strong>images/snowglobe.png</strong> vào đây<br />hoặc bấm các nút bên dưới</p>
+        </div>
+
+        <!-- 3 vùng bấm ẩn trên quả cầu (chỉnh top/left trong style.css cho khớp ảnh của bạn) -->
+        <button class="hotspot hotspot-memory" data-open="memory" title="Kỷ niệm"></button>
+        <button class="hotspot hotspot-letter" data-open="letter" title="Bức thư"></button>
+        <button class="hotspot hotspot-sky" data-open="sky" title="Ảnh bay"></button>
+      </div>
+    </div>
+
+    <p class="globe-caption">✦ Ấn vào những món quà tình yêu ✦</p>
+
+    <!-- Nút phụ rõ ràng để bấm nhanh trên điện thoại -->
+    <div class="quick-pills">
+      <button data-open="memory">🎁 Kỷ niệm</button>
+      <button data-open="letter">💌 Bức thư</button>
+      <button data-open="sky">🦌 Bầu trời ảnh</button>
+    </div>
+  </section>
+
+  <!-- MÀN 3: MODAL KỶ NIỆM ("NHỮNG NGÀY MÌNH CÓ NHAU") -->
+  <div id="memoryModal" class="modal">
+    <div class="memory-card">
+      <button class="close-btn" data-close="memoryModal" aria-label="Đóng">×</button>
+
+      <div class="memory-left">
+        <div class="memory-header">
+          <span class="memory-eyebrow">NHỮNG NGÀY</span>
+          <h3>mình có nhau</h3>
+          <span class="memory-sub">our little memory</span>
+        </div>
+
+        <div class="memory-main-photo">
+          <img
+            src="images/mem1.jpg"
+            alt="Kỷ niệm chính"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22320%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23dbeafe%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%231e3a5f%22 font-size=%2220%22 text-anchor=%22middle%22>images/mem1.jpg</text></svg>'"
+          />
+          <p>Hương vị những điều nhỏ nhất ♡</p>
+        </div>
+
+        <div class="memory-note">
+          <div class="date-badge">
+            <span>Tháng 12</span>
+            <strong>24</strong>
+          </div>
+          <div class="note-text">
+            <h4>Đêm Noel năm nay mong mình có nhau</h4>
+            <p>
+              Mỗi khoảnh khắc bên em đều là kỷ niệm đẹp nhất anh luôn muốn giữ mãi. mong rằng năm sau chúng ta có nhau
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-right">
+        <img
+          src="images/mem2.jpg"
+          alt="Kỷ niệm 2"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22180%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%231e293b%22 font-size=%2216%22 text-anchor=%22middle%22>mem2.jpg</text></svg>'"
+        />
+        <img
+          src="images/mem3.jpg"
+          alt="Kỷ niệm 3"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22180%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%231e293b%22 font-size=%2216%22 text-anchor=%22middle%22>mem3.jpg</text></svg>'"
+        />
+        <img
+          src="images/mem4.jpg"
+          alt="Kỷ niệm 4"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22180%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23cbd5e1%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%231e293b%22 font-size=%2216%22 text-anchor=%22middle%22>mem4.jpg</text></svg>'"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN 4: MODAL BỨC THƯ CHẠY CHỮ -->
+  <div id="letterModal" class="modal">
+    <div class="letter-card">
+      <button class="close-btn" data-close="letterModal" aria-label="Đóng">×</button>
+      <h3 class="letter-title">Merry Christmas</h3>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sign" id="letterSign">Thương gửi, Anh</p>
+    </div>
+  </div>
+
+  <!-- MÀN 5: BẦU TRỜI ÔNG GIÀ NOEL KÉO DÂY ẢNH -->
+  <section id="skyScreen" class="screen">
+    <button class="back-btn" id="backToGlobe" aria-label="Quay lại">←</button>
+
+    <div class="sleigh-track" id="sleighTrack">
+      <div class="polaroid-rope" id="polaroidRope"></div>
+      <div class="santa-wrap">
+        <img
+          src="images/santa.png"
+          alt="Ông già Noel"
+          class="santa-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="santa-emoji">🛷🦌🦌</span>
+      </div>
+    </div>
+
+    <p class="sky-tip">Chạm vào từng tấm ảnh để xem lớn hơn ✨</p>
+  </section>
+
+  <!-- TRÌNH XEM ẢNH PHÓNG TO (LIGHTBOX) -->
+  <div id="lightbox" class="modal">
+    <div class="lightbox-inner">
+      <button class="close-btn lightbox-close" data-close="lightbox" aria-label="Đóng">×</button>
+      <img id="lightboxImg" src="" alt="Ảnh phóng to" />
+      <div class="lightbox-nav">
+        <button id="prevPhoto" aria-label="Ảnh trước">←</button>
+        <button id="nextPhoto" aria-label="Ảnh tiếp theo">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
